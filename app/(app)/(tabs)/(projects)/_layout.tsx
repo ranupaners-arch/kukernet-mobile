@@ -17,7 +17,7 @@ export default function ProjectsLayout() {
           default: undefined,
         }),
       }}>
-      <Stack.Screen name="projects" options={{ title: 'Projects' }} />
+      <Stack.Screen name="projects" options={{ title: 'Project' }} />
     </Stack>
   );
 }

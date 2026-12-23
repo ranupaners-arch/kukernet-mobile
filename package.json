@@ -1,5 +1,5 @@
 {
-  "name": "minimal",
+  "name": "kukernet-mobile",
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
@@ -9,12 +9,11 @@
     "web": "expo start -c --web",
     "screenshots:store": "node scripts/generate-store-screenshots.js",
     "clean": "rm -rf .expo node_modules",
-    "postinstall": "node scripts/patch-expo-ui-ios.js"
+    "postinstall": "node scripts/patch-expo-ui-ios.js",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@expo/ui": "~55.0.12",
-    "@react-native-firebase/app": "^24.0.0",
-    "@react-native-firebase/messaging": "^24.0.0",
     "@react-navigation/native": "^7.0.0",
     "@rn-primitives/accordion": "^1.2.0",
     "@rn-primitives/alert-dialog": "^1.2.0",

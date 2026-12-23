@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { GlobeIcon, ShieldIcon } from 'lucide-react-native';
+import { GlobeIcon, KeyRoundIcon, ShieldIcon } from 'lucide-react-native';
 
 import { SettingsLinkRow } from './settings-link-row';
 import { SettingsSectionLabel } from './settings-section-label';
@@ -12,11 +12,12 @@ type OperationsSectionProps = {
 export function OperationsSection({ hasOwnerAccess }: OperationsSectionProps) {
   return (
     <View className="gap-2">
-      <SettingsSectionLabel label="Operations" />
+      <SettingsSectionLabel label="Operasional" />
       {hasOwnerAccess ? (
-        <SettingsLinkRow href="/(app)/web-servers" icon={GlobeIcon} label="Web Servers" />
+        <SettingsLinkRow href="/(app)/web-servers" icon={GlobeIcon} label="Server" />
       ) : null}
-      <SettingsLinkRow href="/(app)/requests" icon={ShieldIcon} label="Requests" />
+      <SettingsLinkRow href="/(app)/kuker" icon={KeyRoundIcon} label="KukerKey & KukerHub" />
+      <SettingsLinkRow href="/(app)/requests" icon={ShieldIcon} label="Aktivitas" />
     </View>
   );
 }

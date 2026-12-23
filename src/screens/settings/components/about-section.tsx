@@ -64,13 +64,12 @@ function SettingsSocialLink({ icon, label, url }: SettingsSocialLinkProps) {
 export function AboutSection() {
   return (
     <View className="gap-2 pt-2">
-      <SettingsSectionLabel label="About" />
+      <SettingsSectionLabel label="Tentang" />
       <View className="flex-row items-center justify-between gap-3 px-1 py-1">
         <View className="min-w-0 flex-1">
-          <Text className="text-sm font-medium">Built by Abdullah Noori</Text>
+          <Text className="text-sm font-medium">KukerNet Mobile, berdasarkan Dokploy Mobile oleh Abdullah Noori</Text>
           <Text variant="muted" className="mt-0.5">
-            Dokploy Mobile
-          </Text>
+            Lisensi MIT          </Text>
         </View>
         <View className="flex-row items-center gap-2">
           {PERSONAL_LINKS.map((link) => (

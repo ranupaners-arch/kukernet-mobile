@@ -121,3 +121,16 @@ Dokploy Mobile is released under the [MIT License](LICENSE).
 Built and maintained by [Abdullah Noori](https://github.com/AbdullahNoori).
 
 Repository: [github.com/AbdullahNoori/dokploy-mobile](https://github.com/AbdullahNoori/dokploy-mobile)
+
+## KukerNet Mobile (fork)
+
+Fork ini dimodifikasi menjadi **KukerNet Mobile** untuk panel KukerNet di
+`https://net.kukerjain.dev`: bottom navigation Ringkasan, Project, Server,
+Aktivitas, Kelola, halaman Project berbahasa Indonesia, serta layar
+KukerKey & KukerHub dari menu Kelola memakai API key owner KukerNet.
+
+Masuk dengan URL `https://net.kukerjain.dev` dan API key yang dibuat di
+panel KukerNet. APK Android dibangun lewat workflow GitHub Actions
+**Build Android APK** di fork ini.
+
+Berdasarkan Dokploy Mobile oleh Abdullah Noori, lisensi MIT.

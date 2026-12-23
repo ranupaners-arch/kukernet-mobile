@@ -5,9 +5,9 @@ export default function SettingsLayout() {
     <Stack
       screenOptions={{
         headerBackButtonDisplayMode: 'minimal',
-        headerTitle: 'Settings',
+        headerTitle: 'Kelola',
       }}>
-      <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+      <Stack.Screen name="settings" options={{ title: 'Kelola' }} />
     </Stack>
   );
 }

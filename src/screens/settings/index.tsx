@@ -63,7 +63,7 @@ export default function SettingsScreen() {
       await notifySuccess();
     } catch {
       await notifyError();
-      toast.error('Unable to log out right now.');
+      toast.error('Belum bisa keluar sekarang.');
       setIsLoggingOut(false);
     }
   }, [isLoggingOut, logout, notifyError, notifySuccess]);
@@ -76,7 +76,7 @@ export default function SettingsScreen() {
     void notifyWarning();
     Alert.alert(
       'Logout',
-      'Remove all saved organizations and sign out of Dokploy on this device?',
+      'Hapus organisasi tersimpan dan keluar dari KukerNet di perangkat ini?',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -94,7 +94,7 @@ export default function SettingsScreen() {
     <SafeAreaView className="bg-background flex-1" edges={SCREEN_EDGES}>
       <Stack.Screen
         options={{
-          title: 'Settings',
+          title: 'Kelola',
           headerShown: true,
           headerTransparent: Platform.OS === 'ios',
           headerShadowVisible: false,

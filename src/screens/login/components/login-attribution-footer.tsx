@@ -26,7 +26,7 @@ export function LoginAttributionFooter() {
     <View className="items-center pt-2">
       <View className="flex-row flex-wrap items-center justify-center">
         <Text variant="muted" className="text-center text-xs">
-          Dokploy mobile app by
+          Berdasarkan Dokploy Mobile oleh
         </Text>
         <Pressable
           onPress={openGithub}

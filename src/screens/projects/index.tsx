@@ -19,7 +19,7 @@ import { ProjectsFilters } from './components/projects-filters';
 import { ProjectsOrganizationMenu } from './components/projects-organization-menu';
 import { ProjectsSkeleton } from './components/projects-skeleton';
 
-const CARD_HEIGHT = 96;
+const CARD_HEIGHT = 150;
 const CARD_ENTER_ANIMATION: AnimateProps = { opacity: 1, translateY: 0 };
 const CARD_INITIAL_ANIMATION: AnimateProps = { opacity: 0, translateY: 8 };
 const CARD_ENTER_EASING: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -30,6 +30,7 @@ const SCREEN_EDGES = Platform.select({
 
 export default function ProjectsScreen() {
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [chip, setChip] = useState<'semua' | 'perlu-dicek' | 'segera-berakhir'>('semua');
   const [switchingOrganizationId, setSwitchingOrganizationId] = useState<string | null>(null);
   const isSwitchingOrganization = switchingOrganizationId !== null;
   const { theme } = useUniwind();
@@ -39,7 +40,7 @@ export default function ProjectsScreen() {
   const { data: userGetResponse, error: userGetError, isLoading: isUserGetLoading } = useUserGet();
   const screenOptions = useMemo(
     () => ({
-      title: 'Projects',
+      title: 'Project',
       headerShown: true,
     }),
     []
@@ -68,6 +69,37 @@ export default function ProjectsScreen() {
 
     // console.log('[user/get] response', userGetResponse);
   }, [isUserGetLoading, userGetError, userGetResponse]);
+
+  const projectStatuses = useCallback((project: ProjectAllResponseBody) => {
+    const statuses: string[] = [];
+    for (const env of project.environments ?? []) {
+      for (const app of env.applications ?? []) statuses.push(app.applicationStatus);
+      for (const compose of env.compose ?? []) if (compose.composeStatus) statuses.push(compose.composeStatus);
+      for (const key of ['postgres', 'redis', 'mysql', 'mongo', 'mariadb'] as const) {
+        for (const db of env[key] ?? []) if (db.applicationStatus) statuses.push(db.applicationStatus);
+      }
+    }
+    return statuses.map((status) => status.toLowerCase());
+  }, []);
+  const perluDicek = useCallback(
+    (project: ProjectAllResponseBody) =>
+      projectStatuses(project).some((status) => !['running', 'done', 'idle'].includes(status)),
+    [projectStatuses]
+  );
+  const counts = useMemo(
+    () => ({
+      semua: filteredProjects.length,
+      perluDicek: filteredProjects.filter(perluDicek).length,
+      // API project KukerNet tidak membawa tanggal berakhir, jadi jujur 0.
+      segeraBerakhir: 0,
+    }),
+    [filteredProjects, perluDicek]
+  );
+  const visibleProjects = useMemo(() => {
+    if (chip === 'perlu-dicek') return filteredProjects.filter(perluDicek);
+    if (chip === 'segera-berakhir') return [];
+    return filteredProjects;
+  }, [chip, filteredProjects, perluDicek]);
 
   const renderItem = useCallback(
     ({ item, index }: { item: ProjectAllResponseBody; index: number }) => {
@@ -134,6 +166,9 @@ export default function ProjectsScreen() {
           onChangeQuery={setQuery}
           sortOrder={sortOrder}
           onToggleSort={toggleSort}
+          chip={chip}
+          onChangeChip={setChip}
+          counts={counts}
         />
       </View>
     ),
@@ -182,7 +217,7 @@ export default function ProjectsScreen() {
       {organizationMenu}
       <View className="flex-1 px-4 pt-2">
         <FlatList
-          data={filteredProjects}
+          data={visibleProjects}
           renderItem={renderItem}
           keyExtractor={keyExtractor}
           getItemLayout={getItemLayout}

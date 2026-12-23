@@ -62,20 +62,20 @@ export default function LoginForm({
             <View className="flex-row items-center gap-3">
               <Logo width={40} height={40} />
               <Text variant="h3" className="text-center">
-                Sign in
+                KukerNet Mobile
               </Text>
             </View>
             <Text variant="muted" className="text-center">
-              Enter your server URL and personal access token to sign in
+              Masuk dengan URL KukerNet dan API key dari panel
             </Text>
           </View>
 
           <View className="gap-4">
             <View className="gap-2">
-              <Text className="font-medium">Server URL</Text>
+              <Text className="font-medium">URL Server</Text>
               <Input
                 className="bg-input h-12 rounded-lg px-3"
-                placeholder="https://your-dokploy.example.com"
+                placeholder="https://net.kukerjain.dev"
                 value={serverUrl}
                 onChangeText={onChangeServerUrl}
                 autoCapitalize="none"
@@ -87,11 +87,11 @@ export default function LoginForm({
             </View>
 
             <View className="gap-2">
-              <Text className="font-medium">Personal Access Token</Text>
+              <Text className="font-medium">API Key</Text>
               <View className="relative">
                 <Input
                   className="bg-input h-12 rounded-lg px-3"
-                  placeholder="Enter your token"
+                  placeholder="Tempel API key"
                   value={pat}
                   onChangeText={onChangePat}
                   autoCapitalize="none"
@@ -103,7 +103,7 @@ export default function LoginForm({
                 />
               </View>
               <Button variant="link" className="h-11 self-start px-0 py-0" onPress={openPatHelp}>
-                <Text>Need a personal access token?</Text>
+                <Text>Butuh API key?</Text>
               </Button>
             </View>
           </View>
@@ -117,7 +117,7 @@ export default function LoginForm({
               {isSubmitting ? (
                 <ActivityIndicator size="small" color={THEME[resolvedTheme].primaryForeground} />
               ) : (
-                <Text>Login</Text>
+                <Text>Masuk</Text>
               )}
             </Button>
             <LoginAttributionFooter />

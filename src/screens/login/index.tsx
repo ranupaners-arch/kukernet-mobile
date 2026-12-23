@@ -11,7 +11,7 @@ import LoginForm from './components/login-form';
 import { getLoginErrorMessage } from './lib/login-error-message';
 
 export default function LoginScreen() {
-  const [serverUrl, setServerUrlInput] = useState('');
+  const [serverUrl, setServerUrlInput] = useState('https://net.kukerjain.dev');
   const [pat, setPatInput] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const login = useAuthStore((state) => state.login);
@@ -29,13 +29,13 @@ export default function LoginScreen() {
 
     if (!normalizedUrl) {
       await notifyError();
-      toast.error('Enter a valid server URL.');
+      toast.error('Masukkan URL server yang valid.');
       return;
     }
 
     if (!trimmedPat) {
       await notifyError();
-      toast.error('Enter a personal access token.');
+      toast.error('Masukkan API key KukerNet.');
       return;
     }
 
@@ -44,7 +44,7 @@ export default function LoginScreen() {
     try {
       await login({ serverUrl: normalizedUrl, pat: trimmedPat });
       await notifySuccess();
-      toast.success('Connected to Dokploy.');
+      toast.success('Terhubung ke KukerNet.');
     } catch (error) {
       await notifyError();
       toast.error(getLoginErrorMessage(error));
@@ -55,7 +55,7 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView className="bg-background flex-1" edges={['top', 'right', 'left']}>
-      <Stack.Screen options={{ title: 'Login', headerShown: false }} />
+      <Stack.Screen options={{ title: 'Masuk', headerShown: false }} />
       <LoginForm
         serverUrl={serverUrl}
         pat={pat}

@@ -9,7 +9,7 @@ import { Text } from '@/components/ui/text';
 import { useHaptics } from '@/hooks/use-haptics';
 
 type SettingsLinkRowProps = {
-  href: '/(app)/notifications' | '/(app)/requests' | '/(app)/web-servers';
+  href: '/(app)/notifications' | '/(app)/requests' | '/(app)/web-servers' | '/(app)/kuker';
   icon: LucideIcon;
   label: string;
 };

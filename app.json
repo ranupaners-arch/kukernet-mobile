@@ -1,22 +1,26 @@
 {
   "expo": {
-    "name": "dokploy-mobile",
-    "slug": "dokploy-mobile",
+    "name": "KukerNet Mobile",
+    "slug": "kukernet-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "dokploymobile",
+    "scheme": "kukernetmobile",
     "userInterfaceStyle": "automatic",
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "icon": "./assets/images/icon.png",
       "supportsTablet": true,
-      "bundleIdentifier": "com.abdullah.dokploymobile",
+      "bundleIdentifier": "dev.kukerjain.kukernetmobile",
       "buildNumber": "1",
       "usesNonExemptEncryption": false,
-      "googleServicesFile": "./src/config/GoogleService-Info.plist",
       "infoPlist": {
-        "UIBackgroundModes": ["remote-notification", "remote-notification"],
+        "UIBackgroundModes": [
+          "remote-notification",
+          "remote-notification"
+        ],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -27,8 +31,7 @@
         "monochromeImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#212121"
       },
-      "package": "com.abdullah.dokploymobile",
-      "googleServicesFile": "./src/config/google-services.json"
+      "package": "dev.kukerjain.kukernetmobile"
     },
     "plugins": [
       "expo-router",
@@ -43,7 +46,6 @@
       ],
       "expo-secure-store",
       "react-native-enriched-markdown",
-      "@react-native-firebase/app",
       [
         "expo-build-properties",
         {
@@ -65,11 +67,7 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "b8003c5e-dda1-45ad-bd32-cd86157f1cfc"
-      }
-    },
-    "owner": "abdullah_0087"
+      "router": {}
+    }
   }
 }

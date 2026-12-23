@@ -31,7 +31,7 @@ const SCREEN_EDGES = Platform.select({
 });
 
 const SCREEN_OPTIONS = {
-  title: 'Home',
+  title: 'Ringkasan',
   headerShown: true,
 };
 const HOME_SECTION_ANIMATION: AnimateProps = { opacity: 1, translateY: 0 };

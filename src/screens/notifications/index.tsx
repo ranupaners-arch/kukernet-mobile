@@ -62,7 +62,7 @@ export default function NotificationsScreen() {
 
         if (isErrorResponse(result)) {
           await notifyError();
-          toast.error(result.message ?? result.error ?? 'Unable to delete notification.');
+          toast.error(result.message || result.error || 'Unable to delete notification.');
           return;
         }
 
@@ -73,7 +73,7 @@ export default function NotificationsScreen() {
         await notifyError();
         const message =
           error instanceof HttpError
-            ? error.message
+            ? (error.message ?? 'Unable to delete notification.')
             : 'Unable to delete notification.';
         toast.error(message);
       }
