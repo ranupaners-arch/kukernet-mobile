@@ -212,7 +212,7 @@ export function ItemDetailDomains({
       <View className="mt-4">
         <ItemDetailEmptyState
           title="Domains"
-          description="Domains need an application or compose owner from Dokploy."
+          description="Domains need an application or compose owner from KukerNet."
         />
       </View>
     );

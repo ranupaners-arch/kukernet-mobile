@@ -7,7 +7,7 @@ import { SafeAreaView } from '@/components/ui/safe-area-view';
 import { Text } from '@/components/ui/text';
 
 const PAT_STEPS = [
-  'Open your Dokploy dashboard in a browser.',
+  'Open your KukerNet dashboard in a browser.',
   'Go to Settings > Profile.',
   'Find API/CLI and generate a token.',
   'Copy the token and return to the app.',
@@ -52,7 +52,7 @@ export default function PatHelpScreen() {
           showsVerticalScrollIndicator={false}>
           <View className="gap-7">
             <Text variant="muted" className="max-w-[320px] text-base leading-6">
-              Generate a personal access token in Dokploy, then paste it into the sign-in form.
+              Generate a personal access token in KukerNet, then paste it into the sign-in form.
             </Text>
 
             <View>
@@ -67,7 +67,7 @@ export default function PatHelpScreen() {
               <Text className="text-sm font-semibold">Access</Text>
               <Text variant="muted" className="text-sm leading-5">
                 Admins can create tokens directly. Other users may need an admin to grant access.
-                Dokploy access tokens do not expire by default.
+                KukerNet access tokens do not expire by default.
               </Text>
             </View>
           </View>

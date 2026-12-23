@@ -10,7 +10,7 @@ import { Text } from '@/components/ui/text';
 const PUSH_NOTIFICATION_STEPS = [
   'Add a notification provider for this device.',
   'Choose the events you want to receive.',
-  'Dokploy will send matching alerts as push notifications.',
+  'KukerNet will send matching alerts as push notifications.',
 ];
 
 function PushNotificationStep({

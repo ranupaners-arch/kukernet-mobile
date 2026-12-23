@@ -97,7 +97,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     const trimmedPat = pat.trim();
 
     if (!serverUrl) {
-      throw new Error('Sign in with a Dokploy server URL before adding another organization.');
+      throw new Error('Sign in with a KukerNet server URL before adding another organization.');
     }
 
     if (!trimmedName) {

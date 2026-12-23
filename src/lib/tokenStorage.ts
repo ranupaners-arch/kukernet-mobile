@@ -1,6 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 
-const TOKEN_KEY = 'dokploy_token';
+const TOKEN_KEY = 'kukernet_token';
 
 export const saveToken = async (token: string) => {
   await SecureStore.setItemAsync(TOKEN_KEY, token, {

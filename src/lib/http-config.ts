@@ -4,14 +4,14 @@ import { createMMKV } from 'react-native-mmkv';
 import type { UserOrganizationRole } from '@/api/user';
 
 const storage = createMMKV({
-  id: 'dokploy',
+  id: 'kukernet',
 });
 
-const SERVER_URL_KEY = 'dokploy_server_url';
-const PAT_KEY = 'dokploy_pat';
-const ORGANIZATIONS_KEY = 'dokploy_organizations';
-const ACTIVE_ORGANIZATION_ID_KEY = 'dokploy_active_organization_id';
-const ORGANIZATION_PAT_KEY_PREFIX = 'dokploy_org_pat_';
+const SERVER_URL_KEY = 'kukernet_server_url';
+const PAT_KEY = 'kukernet_pat';
+const ORGANIZATIONS_KEY = 'kukernet_organizations';
+const ACTIVE_ORGANIZATION_ID_KEY = 'kukernet_active_organization_id';
+const ORGANIZATION_PAT_KEY_PREFIX = 'kukernet_org_pat_';
 
 export type StoredOrganization = {
   id: string;

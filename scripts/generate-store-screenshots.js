@@ -21,7 +21,7 @@ const IOS_SLIDES = [
     output: '01-monitor-projects.png',
     source: '01-projects.png',
     eyebrow: 'Projects',
-    title: 'Monitor every Dokploy project',
+    title: 'Monitor every KukerNet project',
     body: 'See live projects and service counts from a native iPhone command view.',
     accent: '#0a84ff',
   },
@@ -40,7 +40,7 @@ const ANDROID_SLIDES = [
     output: '01-monitor-projects.png',
     source: '01-projects-overview.png',
     eyebrow: 'Projects',
-    title: 'Monitor every Dokploy project',
+    title: 'Monitor every KukerNet project',
     body: 'See saved projects and service counts from a focused mobile command view.',
     accent: '#6ee7b7',
   },
@@ -283,12 +283,12 @@ function createHtml(slide, target) {
       <p class="eyebrow">${escapeHtml(slide.eyebrow)}</p>
       <h1>${escapeHtml(slide.title)}</h1>
       <p class="body">${escapeHtml(slide.body)}</p>
-      <section class="device-wrap" aria-label="Dokploy Mobile screenshot">
+      <section class="device-wrap" aria-label="KukerNet Mobile screenshot">
         <div class="device">
           <img class="screenshot" src="${fileUrl(sourcePath)}" alt="">
         </div>
       </section>
-      <div class="brand">Dokploy Mobile</div>
+      <div class="brand">KukerNet Mobile</div>
     </main>
   </body>
 </html>`;
@@ -322,7 +322,7 @@ function renderSlide(chromePath, slide, target, tempDir) {
 
 function main() {
   const chromePath = findChrome();
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dokploy-store-screenshots-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kukernet-store-screenshots-'));
   const outputs = [];
 
   try {

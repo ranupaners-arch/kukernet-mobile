@@ -1,4 +1,4 @@
-# Dokploy Mobile UI Design System
+# KukerNet Mobile UI Design System
 
 This document is the single source of truth for UI design in this project. All new and updated UI must follow these rules to maintain consistency with existing patterns.
 

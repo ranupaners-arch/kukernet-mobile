@@ -78,7 +78,7 @@ export function ServerDomainCard({
             Server Domain
           </Text>
           <Text variant="muted">
-            Add or update the public domain and certificate behavior for your Dokploy server.
+            Add or update the public domain and certificate behavior for your KukerNet server.
           </Text>
         </View>
       </View>

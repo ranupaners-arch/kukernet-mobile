@@ -13,7 +13,7 @@ api.interceptors.request.use((config) => {
   const baseURL = config.baseURL ?? getServerUrl();
 
   if (!baseURL) {
-    throw new AxiosError('Dokploy server URL is not configured.');
+    throw new AxiosError('KukerNet server URL is not configured.');
   }
 
   config.baseURL = baseURL;

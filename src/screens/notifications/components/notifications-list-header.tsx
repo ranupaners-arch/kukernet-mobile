@@ -13,7 +13,7 @@ export function NotificationsListHeader({ count }: Props) {
     <View className="gap-3 pb-2">
       <View className="gap-1">
         <Text variant="muted">
-          Manage where Dokploy sends your provider notifications and alerts.
+          Manage where KukerNet sends your provider notifications and alerts.
         </Text>
       </View>
 

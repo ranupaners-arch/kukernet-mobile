@@ -1,136 +1,56 @@
-![Dokploy Mobile banner](assets/images/readme/dokploy-mobile-banner.png)
+# KukerNet Mobile
 
-# Dokploy Mobile
-
-An unofficial native mobile command surface for checking Dokploy projects,
-deployments, logs, requests, notifications, and web server operations from your
-phone.
+Aplikasi Android untuk memantau KukerNet dari HP: project, server,
+aktivitas, deployment, log, dan ringkasan KukerKey serta KukerHub.
 
 ![MIT License](https://img.shields.io/badge/license-MIT-111827)
 ![Expo](https://img.shields.io/badge/Expo-SDK%2055-111827)
 ![React Native](https://img.shields.io/badge/React%20Native-0.83-111827)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-111827)
 
-Dokploy Mobile is built for the moments when you are away from your desk but
-still need to understand what is happening on a Dokploy server. It gives
-operators a focused mobile view of projects, services, deployments, request
-traffic, logs, notifications, and owner-only server tools without opening the
-full web dashboard.
+## Fitur
 
-## Why It Exists
+- Tab bawah: Ringkasan, Project, Server, Aktivitas, Kelola.
+- Halaman Project dengan pencarian, chip Semua / Perlu dicek /
+  Segera berakhir, dan kartu kesehatan layanan.
+- Kelola berisi KukerKey dan KukerHub: user, request, revenue,
+  pembayaran terakhir, pelanggan, layanan, tagihan, dan status QRIS,
+  diambil dari API KukerNet.
+- Push notification lewat Expo Push Service: deployment selesai/gagal
+  dan tagihan KukerHub lunas. Aktifkan di Kelola, bagian
+  Push Notification.
+- Bahasa Indonesia.
 
-Production checks rarely wait for a laptop. A deployment can fail while you are
-in transit, a service can stop during a call, or a burst of 5xx responses can
-start before you are back at your desk.
+## Cara pakai
 
-This app is meant to make those first few minutes less blind. Open it, check the
-health snapshot, jump into the service or deployment that needs attention, and
-inspect the logs or request samples that explain what changed.
+1. Install APK dari artifact workflow "Build Android APK" di GitHub
+   Actions repo ini, atau build sendiri (lihat di bawah).
+2. Buka aplikasi. Alamat server sudah terisi
+   `https://net.kukerjain.dev`.
+3. Buat API key di KukerNet web (Pengaturan, API Key) dengan akun
+   owner, lalu tempel di layar masuk.
+4. Untuk push notification: buat project EAS di akun Expo sendiri,
+   isi `extra.eas.projectId` di `app.json`, siapkan kredensial FCM
+   Android di EAS, lalu build ulang. Di aplikasi buka Kelola,
+   Push Notification, tekan Aktifkan, lalu Kirim tes.
 
-## What You Can Do
-
-- Monitor Dokploy projects, environments, applications, compose services, and
-  databases from a native mobile interface.
-- See a home health overview with service counts, request health, recent
-  deployments, and priority items that need attention.
-- Inspect deployment history and open live deployment logs when a release needs
-  a closer look.
-- Read container logs for supported services without switching to the web
-  dashboard.
-- Review request logs with search, date, and status filters for quick traffic
-  triage.
-- Manage service domains and environment values where the connected Dokploy API
-  supports it.
-- Configure owner-gated notification targets and receive mobile push
-  notification support through Firebase Messaging.
-- Use owner-only web server tools, including server domain and backup
-  management.
-- Save and switch between organizations on the same Dokploy server.
-
-Server URLs are stored locally, and personal access tokens are kept in secure
-device storage. The app uses MMKV for fast local state and Expo SecureStore for
-sensitive tokens.
-
-## Current Status
-
-Dokploy Mobile is open source and under active development. The app is designed
-primarily for iOS and Android Devices.
-
-Because the project uses native modules such as Firebase Messaging, full native
-behavior should be tested in a development build or compiled app. Expo Go is not the target runtime for the
-complete Dokploy Mobile feature set.
-
-## Getting Started
-
-You will need:
-
-- Node.js
-- npm, yarn, pnpm, or bun
-- A reachable Dokploy server
-- A Dokploy personal access token
-- iOS Simulator, Android Emulator, or a physical device for native testing
-
-Clone the repository and install dependencies:
+## Build
 
 ```bash
-git clone git@github.com:AbdullahNoori/dokploy-mobile.git
-cd dokploy-mobile
-npm install
+npm ci
+npm run typecheck
+npx expo prebuild --platform android
+cd android && ./gradlew assembleRelease
 ```
 
-Start the Expo development server:
+Workflow GitHub Actions `.github/workflows/build-android-apk.yml`
+melakukan langkah yang sama dan mengunggah APK sebagai artifact
+`kukernet-mobile-apk`. APK ditandatangani keystore rilis persisten
+dari GitHub Actions secrets, jadi update berikutnya bisa menimpa
+tanpa hapus aplikasi lama. Keystore dan password tidak ada di repo;
+kehilangan keystore berarti tidak bisa update lagi.
 
-```bash
-npm run dev
-```
-
-Useful scripts:
-
-```bash
-npm run ios
-npm run android
-npm run web
-```
-
-For a native development build, use Expo's native run commands:
-
-```bash
-npx expo run:ios
-npx expo run:android
-```
-
-When the app opens, enter your Dokploy server URL and personal access token. The
-server URL is normalized to the Dokploy API path automatically.
-
-## Contributing
-
-Issues and pull requests are welcome. The project is still evolving, so focused
-changes are easiest to review and merge.
-
-Before opening a PR:
-
-- Keep the change scoped to one behavior or screen.
-- Follow the design system in [design.md](design.md).
-- Reuse the shared UI components and existing data-fetching patterns.
-- Run the relevant TypeScript, lint, or runtime checks for the area you touched.
-
-## License
-
-Dokploy Mobile is released under the [MIT License](LICENSE).
-
-Built and maintained by [Abdullah Noori](https://github.com/AbdullahNoori).
-
-Repository: [github.com/AbdullahNoori/dokploy-mobile](https://github.com/AbdullahNoori/dokploy-mobile)
-
-## KukerNet Mobile (fork)
-
-Fork ini dimodifikasi menjadi **KukerNet Mobile** untuk panel KukerNet di
-`https://net.kukerjain.dev`: bottom navigation Ringkasan, Project, Server,
-Aktivitas, Kelola, halaman Project berbahasa Indonesia, serta layar
-KukerKey & KukerHub dari menu Kelola memakai API key owner KukerNet.
-
-Masuk dengan URL `https://net.kukerjain.dev` dan API key yang dibuat di
-panel KukerNet. APK Android dibangun lewat workflow GitHub Actions
-**Build Android APK** di fork ini.
+## Lisensi dan atribusi
 
 Berdasarkan Dokploy Mobile oleh Abdullah Noori, lisensi MIT.
+Lihat file [LICENSE](LICENSE).

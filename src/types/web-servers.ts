@@ -1,4 +1,4 @@
-import type { ErrorT as DokploySdkError } from 'dokploy-sdk/models';
+import type { ErrorT as KukerNetSdkError } from 'dokploy-sdk/models';
 import type {
   BackupManualBackupWebServerRequest,
   BackupRemoveRequest,
@@ -7,7 +7,7 @@ import type {
   SettingsAssignDomainServerRequest,
 } from 'dokploy-sdk/models/operations';
 
-export type WebServersSdkError = DokploySdkError;
+export type WebServersSdkError = KukerNetSdkError;
 
 export type WebServerSettingsSaveRequest = SettingsAssignDomainServerRequest;
 export type WebServerCertificateType = SettingsAssignDomainServerCertificateType;

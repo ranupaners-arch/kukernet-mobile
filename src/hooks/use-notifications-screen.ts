@@ -68,8 +68,8 @@ const SECTIONS: NotificationSection[] = [
       },
       {
         id: 'dokploy-restart',
-        title: 'Dokploy Restart',
-        description: 'Trigger after the Dokploy service restarts.',
+        title: 'KukerNet Restart',
+        description: 'Trigger after the KukerNet service restarts.',
         enabled: false,
       },
     ],

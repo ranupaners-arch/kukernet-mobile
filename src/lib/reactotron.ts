@@ -35,7 +35,7 @@ export const reactotronLoggers: ReactotronLoggers = {
 };
 
 export const reactotron = __DEV__
-  ? Reactotron.configure({ name: 'dokploy-mobile' })
+  ? Reactotron.configure({ name: 'kukernet-mobile' })
       .useReactNative({
         networking: {
           ignoreUrls: /symbolicate/,

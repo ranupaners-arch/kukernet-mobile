@@ -6,11 +6,11 @@ export function getLoginErrorMessage(error: unknown): string {
     const message = error.message?.trim();
 
     if (status === 401) {
-      return 'Dokploy rejected that token. Check that the PAT is still valid for this server.';
+      return 'KukerNet rejected that token. Check that the PAT is still valid for this server.';
     }
 
     if (status === 403) {
-      return 'This token is valid, but it does not have permission for the required Dokploy API.';
+      return 'This token is valid, but it does not have permission for the required KukerNet API.';
     }
 
     if (message) {

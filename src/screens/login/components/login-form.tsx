@@ -9,8 +9,8 @@ import {
 import { useRouter } from 'expo-router';
 import { useUniwind } from 'uniwind';
 
-import DokployLogoDark from '@/assets/logo/dokploy-dark.svg';
-import DokployLogo from '@/assets/logo/dokploy.svg';
+import KukerNetLogoDark from '@/assets/logo/kukernet-dark.svg';
+import KukerNetLogo from '@/assets/logo/kukernet.svg';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
@@ -39,7 +39,7 @@ export default function LoginForm({
   const { theme } = useUniwind();
   const { selection } = useHaptics();
   const resolvedTheme = theme === 'dark' ? 'dark' : 'light';
-  const Logo = resolvedTheme === 'dark' ? DokployLogoDark : DokployLogo;
+  const Logo = resolvedTheme === 'dark' ? KukerNetLogoDark : KukerNetLogo;
 
   const openPatHelp = () => {
     Keyboard.dismiss();

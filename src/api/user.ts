@@ -1,6 +1,6 @@
 import useSWR from 'swr';
 
-import { getRequest, type DokployRequestConfig } from '@/lib/http';
+import { getRequest, type KukerNetRequestConfig } from '@/lib/http';
 
 export type UserOrganizationRole = 'owner' | 'member' | (string & {});
 
@@ -46,7 +46,7 @@ export function useUserGet() {
   return useSWR<UserGetResponse>('user.get', () => requestUserGet());
 }
 
-export async function requestUserGet(config?: DokployRequestConfig): Promise<UserGetResponse> {
+export async function requestUserGet(config?: KukerNetRequestConfig): Promise<UserGetResponse> {
   return getRequest<UserGetResponse>('user.get', undefined, config);
 }
 
@@ -66,7 +66,7 @@ export async function verifyApiKeyOwnerAccess(
   return { hasOwnerAccess: hasOwnerRole(user), role };
 }
 
-function buildApiKeyConfig(payload: VerifyApiKeyOwnerAccessPayload): DokployRequestConfig {
+function buildApiKeyConfig(payload: VerifyApiKeyOwnerAccessPayload): KukerNetRequestConfig {
   return {
     baseURL: payload.baseURL,
     headers: {

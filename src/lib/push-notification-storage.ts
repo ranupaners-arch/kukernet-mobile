@@ -3,12 +3,12 @@ import { createMMKV } from 'react-native-mmkv';
 import type { PushPermissionStatus, PushTokenRecord } from '@/types/push-notifications';
 
 const storage = createMMKV({
-  id: 'dokploy',
+  id: 'kukernet',
 });
 
-const PUSH_TOKEN_RECORD_KEY = 'dokploy_push_token_record';
-const PUSH_PERMISSION_STATUS_KEY = 'dokploy_push_permission_status';
-const PUSH_ONBOARDING_SEEN_KEY = 'dokploy_push_onboarding_seen';
+const PUSH_TOKEN_RECORD_KEY = 'kukernet_push_token_record';
+const PUSH_PERMISSION_STATUS_KEY = 'kukernet_push_permission_status';
+const PUSH_ONBOARDING_SEEN_KEY = 'kukernet_push_onboarding_seen';
 
 function parsePushTokenRecord(value: string | undefined): PushTokenRecord | null {
   if (!value) {

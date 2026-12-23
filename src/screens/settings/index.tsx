@@ -15,6 +15,7 @@ import { AccountSection } from './components/account-section';
 import { OperationsSection } from './components/operations-section';
 import { OrganizationsSection } from './components/organizations-section';
 import { PreferencesSection } from './components/preferences-section';
+import { PushSection } from './components/push-section';
 
 const THEME_ICON = {
   dark: MoonStarIcon,
@@ -115,6 +116,7 @@ export default function SettingsScreen() {
             onPress={handleOpenOrganizations}
           />
           <OperationsSection hasOwnerAccess={hasOwnerAccess} />
+          <PushSection />
           <PreferencesSection
             hasOwnerAccess={hasOwnerAccess}
             isDarkMode={isDarkMode}

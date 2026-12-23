@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,24 +25,57 @@ jobs:
         run: npm run typecheck
       - name: Prebuild Android
         run: npx expo prebuild --platform android --no-install
-      - name: Sign release with debug key for direct install
+      - name: Tune Gradle memory and architectures
         run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('android/gradle.properties')
+          s = p.read_text()
+          s = s.replace('org.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=512m',
+                        'org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m')
+          s = s.replace('reactNativeArchitectures=armeabi-v7a,arm64-v8a,x86,x86_64',
+                        'reactNativeArchitectures=arm64-v8a')
+          s = s.replace('android.enablePngCrunchInReleaseBuilds=true',
+                        'android.enablePngCrunchInReleaseBuilds=false')
+          s += '\norg.gradle.caching=true\nkotlin.daemon.jvmargs=-Xmx2048m\n'
+          p.write_text(s)
+          PY
+      - name: Sign release with persistent KukerNet keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/kukernet-release.p12
           python3 - <<'PY'
           import pathlib
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text()
-          s = s.replace('signingConfig signingConfigs.debug', 'signingConfig signingConfigs.debug')
-          # Release build type: pakai debug signing supaya APK bisa diinstall langsung.
-          s = s.replace('''        release {
-              // Caution! In production, you need to generate your own keystore file.''', '''        release {
-              signingConfig signingConfigs.debug
-              // Caution! In production, you need to generate your own keystore file.''')
+          s = s.replace("    signingConfigs {\n        debug {", """    signingConfigs {
+              release {
+                  storeFile file('kukernet-release.p12')
+                  storeType 'PKCS12'
+                  storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                  keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                  keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+              }
+              debug {""", 1)
+          parts = s.split('signingConfig signingConfigs.debug')
+          assert len(parts) == 3, len(parts)
+          s = parts[0] + 'signingConfig signingConfigs.debug' + parts[1] + 'signingConfig signingConfigs.release' + parts[2]
+          assert "storeType 'PKCS12'" in s
           p.write_text(s)
           PY
       - uses: gradle/actions/setup-gradle@v4
       - name: Build APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon -x lint -PreactNativeArchitectures=arm64-v8a
+        run: ./gradlew assembleRelease --no-daemon --build-cache --console=plain -Dorg.gradle.workers.max=2 -x lint -x lintVitalRelease -PreactNativeArchitectures=arm64-v8a
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
