@@ -1,9 +1,7 @@
 # KukerNet Mobile
 
 Aplikasi Android untuk memantau KukerNet dari HP: project, server, deployment,
-log, ringkasan KukerKey dan KukerHub. Fork MIT dari
-[dokploy-mobile](https://github.com/AbdullahNoori/dokploy-mobile) oleh
-Abdullah Noori, di-branding ulang untuk KukerNet.
+log, ringkasan KukerKey dan KukerHub.
 
 Status: APK arm64 terbangun, login memakai API key owner, push belum aktif
 (butuh Expo EAS + Firebase FCM).
@@ -22,4 +20,4 @@ cd android && ./gradlew assembleRelease
 
 ## Lisensi
 
-MIT, lihat [LICENSE](LICENSE). Atribusi upstream Abdullah Noori dipertahankan.
+MIT, lihat [LICENSE](LICENSE).
